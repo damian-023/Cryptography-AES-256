@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cifrador AES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="grid-bg" aria-hidden="true"></div>
+
+<main>
+  <header class="hero">
+    <div class="eyebrow">AES-256 · GCM</div>
+    <h1>Cifra tu texto. <span class="accent">De verdad.</span></h1>
+    <p class="sub">Cada bloque de 16 bytes se transforma en una matriz de 4×4 antes de cifrarse.
+    Esto es lo que le pasa a tu texto por dentro.</p>
+
+    <div class="state-grid" id="stateGrid" aria-hidden="true">
+      <!-- 16 celdas: la matriz de estado de AES -->
+    </div>
+  </header>
+
+  <section class="panel" id="encryptPanel">
+    <div class="panel-head">
+      <span class="tag tag-lock">01</span>
+      <h2>Cifrar</h2>
+    </div>
+    <label for="plaintext">Texto</label>
+    <textarea id="plaintext" rows="3" placeholder="Escribe el mensaje que quieres proteger..."></textarea>
+    <label for="passE">Contraseña</label>
+    <input type="password" id="passE" placeholder="Una contraseña fuerte">
+    <button id="btnEncrypt">Cifrar con AES-256</button>
+    <div class="result" id="encryptResult" hidden>
+      <label>Resultado (guárdalo, lo vas a necesitar para descifrar)</label>
+      <textarea readonly rows="3" id="encryptOutput"></textarea>
+      <button class="ghost" id="copyBtn" type="button">Copiar</button>
+    </div>
+    <p class="error" id="encryptError" hidden></p>
+  </section>
+
+  <section class="panel" id="decryptPanel">
+    <div class="panel-head">
+      <span class="tag tag-unlock">02</span>
+      <h2>Descifrar</h2>
+    </div>
+    <label for="ciphertext">Texto cifrado</label>
+    <textarea id="ciphertext" rows="3" placeholder="Pega aquí el resultado cifrado..."></textarea>
+    <label for="passD">Contraseña</label>
+    <input type="password" id="passD" placeholder="La misma contraseña usada al cifrar">
+    <button id="btnDecrypt">Descifrar</button>
+    <div class="result" id="decryptResult" hidden>
+      <label>Texto original</label>
+      <textarea readonly rows="3" id="decryptOutput"></textarea>
+    </div>
+    <p class="error" id="decryptError" hidden></p>
+  </section>
+
+  <footer>
+    <p>La clave nunca se guarda: se deriva de tu contraseña con PBKDF2 + una sal aleatoria en cada cifrado.</p>
+  </footer>
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
