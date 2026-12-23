@@ -14,8 +14,6 @@ Aplicación web que cifra y descifra texto con **AES-256 en modo GCM**, construi
 6. [Arquitectura del proyecto](#6-arquitectura-del-proyecto)
 7. [Instalación y uso](#7-instalación-y-uso)
 8. [Seguridad: alcances y limitaciones](#8-seguridad-alcances-y-limitaciones)
-9. [Mejoras futuras](#9-mejoras-futuras)
-10. [Referencias](#10-referencias)
 
 ---
 
